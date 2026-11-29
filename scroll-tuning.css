@@ -3,8 +3,17 @@
 .panoramic-hero .hero-image{cursor:grab;touch-action:pan-y}
 .panoramic-hero .hero-image.is-dragging{cursor:grabbing}
 .panoramic-hero .hero-image:after{z-index:1;background:linear-gradient(90deg,rgba(10,10,9,.72),rgba(10,10,9,.12) 58%,rgba(10,10,9,.05)),linear-gradient(0deg,rgba(10,10,9,.46),transparent 54%)}
-.panorama-surface{--panorama-x:0px;--panorama-y:0px;position:absolute;inset:-4%;background-image:url('assets/facade-360-equirectangular.png');background-repeat:repeat-x;background-size:auto 108%;background-position:var(--panorama-x) calc(50% + var(--panorama-y));filter:saturate(.84) contrast(1.07);will-change:background-position;transform:scale(1.03)}
-.panorama-source{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none}
+.panorama-surface{--panorama-x:0px;--panorama-y:0px;position:absolute;inset:-4%;background-image:url('assets/facade-360-equirectangular-1774.webp');background-repeat:repeat-x;background-size:auto 108%;background-position:var(--panorama-x) calc(50% + var(--panorama-y));filter:saturate(.84) contrast(1.07);will-change:background-position;transform:scale(1.03)}
+
 .panoramic-hero .image-note{z-index:3}
 @media(max-width:760px){.panoramic-hero{height:250svh;min-height:1650px}.panorama-surface{background-size:auto 104%}}
-@media(prefers-reduced-motion:reduce){.marquee div{animation:none}.panoramic-hero{height:100svh;min-height:680px}.panorama-surface{background-position:center center}}
+@media(prefers-reduced-motion:reduce){.panoramic-hero{height:100svh;min-height:680px}.panorama-surface{background-position:center center}}
+@media(max-width:760px){.panorama-surface{background-image:url('assets/facade-360-equirectangular-1280.webp')}}
+@media(pointer:coarse){.drag-hint{display:none}}
+.panoramic-hero .hero-stage{height:calc(100svh - 94px);min-height:0;top:94px}
+.panoramic-hero .hero-index{display:none}
+.panoramic-hero .image-note{left:auto;right:3vw}
+@media(max-width:760px){.panoramic-hero .hero-stage{top:74px;height:calc(100svh - 74px)}.panoramic-hero .hero-copy{bottom:clamp(48px,9svh,86px)}}
+@media(max-height:550px){.panoramic-hero .hero-copy h1{font-size:clamp(34px,8vh,48px)}.panoramic-hero .hero-copy{bottom:30px}.panoramic-hero .intro{margin:12px 0}.panoramic-hero .hero-copy .eyebrow{margin-bottom:10px}}
+.popular-picks-grid:not(.track-ready){animation:none}
+

@@ -1,7 +1,6 @@
 const menu = document.querySelector('.menu-toggle');
 const nav = document.querySelector('nav');
 const progress = document.querySelector('.scroll-progress span');
-const heroImage = document.querySelector('.hero-image img');
 const heroFrame = document.querySelector('.hero-image');
 const panoramaSurface = document.querySelector('.panorama-surface');
 const panoramicHero = document.querySelector('.panoramic-hero');
@@ -9,10 +8,6 @@ const showcaseFrame = document.querySelector('.showcase-frame');
 const showcaseLogo = document.querySelector('.showcase-logo');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-document.querySelectorAll('a[target="_blank"]').forEach((link) => {
-  link.rel = 'noopener noreferrer';
-});
-let pointerX = 0;
 let pointerY = 0;
 let panoramaDrag = 0;
 let panoramaDragging = false;
@@ -20,12 +15,11 @@ let panoramaStartX = 0;
 let panoramaStartDrag = 0;
 
 const updateHero3D = () => {
-  if (!heroFrame || !heroImage || reduceMotion) return;
-  const rect = heroFrame.getBoundingClientRect();
-  const scrollDistance = panoramicHero ? panoramicHero.offsetHeight - window.innerHeight : 0;
-  const travel = panoramicHero && scrollDistance > 0
-    ? Math.min(1, Math.max(0, -panoramicHero.getBoundingClientRect().top / scrollDistance))
-    : Math.min(1, Math.max(0, (window.innerHeight - rect.top) / (window.innerHeight + rect.height)));
+  if (reduceMotion || !panoramicHero || !panoramaSurface) return;
+  const rect = panoramicHero.getBoundingClientRect();
+  if (rect.bottom < 0 || rect.top > window.innerHeight) return;
+  const scrollDistance = Math.max(1, rect.height - window.innerHeight);
+  const travel = Math.min(1, Math.max(0, -rect.top / scrollDistance));
   const angle = travel * 360 + panoramaDrag;
   if (panoramaSurface) {
     const renderedPanoramaWidth = heroFrame.clientHeight * (window.innerWidth <= 760 ? 2.08 : 2.16);
@@ -48,7 +42,10 @@ menu.addEventListener('click', () => {
   menu.setAttribute('aria-expanded', open);
 });
 
-document.querySelectorAll('nav a').forEach((link) => link.addEventListener('click', () => nav.classList.remove('open')));
+document.querySelectorAll('nav a').forEach(link => link.addEventListener('click', () => {
+  nav.classList.remove('open');
+  menu.setAttribute('aria-expanded', 'false');
+}));
 
 const updateProgress = () => {
   const scrollable = document.documentElement.scrollHeight - window.innerHeight;
@@ -56,26 +53,25 @@ const updateProgress = () => {
   updateHero3D();
   updateShowcase3D();
 };
-window.addEventListener('scroll', updateProgress, { passive: true });
+let framePending = false;
+const scheduleUpdate = () => {
+  if (framePending) return;
+  framePending = true;
+  requestAnimationFrame(() => {
+    framePending = false;
+    updateProgress();
+  });
+};
+window.addEventListener('scroll', scheduleUpdate, { passive: true });
+window.addEventListener('resize', scheduleUpdate);
 updateProgress();
 
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('is-visible');
-      observer.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.14 });
-document.querySelectorAll('.reveal').forEach((element) => observer.observe(element));
-
-if (window.matchMedia('(pointer:fine)').matches && heroImage) {
+if (!reduceMotion && window.matchMedia('(pointer:fine)').matches && heroFrame) {
   heroFrame.addEventListener('pointermove', (event) => {
-    const { width, height, left, top } = event.currentTarget.getBoundingClientRect();
-    pointerX = (event.clientX - left) / width - .5;
+    const { height, top } = event.currentTarget.getBoundingClientRect();
     pointerY = (event.clientY - top) / height - .5;
     if (panoramaDragging) panoramaDrag = panoramaStartDrag + (event.clientX - panoramaStartX) * -.24;
-    updateHero3D();
+    scheduleUpdate();
   });
   heroFrame.addEventListener('pointerdown', (event) => {
     panoramaDragging = true;
@@ -89,7 +85,7 @@ if (window.matchMedia('(pointer:fine)').matches && heroImage) {
     heroFrame.releasePointerCapture(event.pointerId);
     heroFrame.classList.remove('is-dragging');
   });
-  heroFrame.addEventListener('pointerleave', () => { pointerX = 0; pointerY = 0; updateHero3D(); });
+  heroFrame.addEventListener('pointerleave', () => { pointerY = 0; scheduleUpdate(); });
 }
 
 const catalogueSearch = document.querySelector('[data-catalogue-search]');
@@ -105,15 +101,18 @@ if (catalogueSearch) {
 
 const materialTrack = document.querySelector('[data-material-track]');
 if (materialTrack && !reduceMotion) {
-  [...materialTrack.children].forEach((card) => {
+  const prepareTrack = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    prepareTrack.disconnect();
+    [...materialTrack.children].forEach((card) => {
     const duplicate = card.cloneNode(true);
     duplicate.setAttribute('aria-hidden', 'true');
     duplicate.tabIndex = -1;
-    duplicate.classList.remove('reveal');
-    duplicate.classList.add('is-visible');
-    duplicate.querySelectorAll('img').forEach((image) => image.removeAttribute('loading'));
     materialTrack.appendChild(duplicate);
-  });
+    });
+    materialTrack.classList.add("track-ready");
+  }, {rootMargin:"350px"});
+  prepareTrack.observe(materialTrack.parentElement);
 }
 
 const enquiryForm = document.querySelector('[data-enquiry-form]');
