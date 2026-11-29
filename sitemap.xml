@@ -1,12 +1,45 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://architecturalknack.com/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <image:image><image:loc>https://architecturalknack.com/assets/facade-360-equirectangular-1774.webp</image:loc></image:image>
+    <image:image><image:loc>https://architecturalknack.com/assets/glide-lobby-panel.webp</image:loc></image:image>
+    <image:image><image:loc>https://architecturalknack.com/assets/code-exterior-panel-800.webp</image:loc></image:image>
+    <image:image><image:loc>https://architecturalknack.com/assets/toran-balcony-panel-800.webp</image:loc></image:image>
+    <image:image><image:loc>https://architecturalknack.com/assets/furrow-bedroom-panel-800.webp</image:loc></image:image>
+    <image:image><image:loc>https://architecturalknack.com/assets/illuminated-linear-wall-800.webp</image:loc></image:image>
+    <image:image><image:loc>https://architecturalknack.com/assets/ruggedwood-exterior-panel-800.webp</image:loc></image:image>
+    <image:image><image:loc>https://architecturalknack.com/assets/bb08-rooftop-breeze-block-800.webp</image:loc></image:image>
+    <image:image><image:loc>https://architecturalknack.com/assets/stone-veneer-portico.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://architecturalknack.com/assets/stone-veneer-living-room.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://architecturalknack.com/assets/stone-veneer-column-detail.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://architecturalknack.com/assets/cork-laminate-home-office.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://architecturalknack.com/assets/cork-laminate-living-ceiling.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://architecturalknack.com/assets/contexture-limewash-lounge.webp</image:loc></image:image>
+    <image:image><image:loc>https://architecturalknack.com/assets/contexture-limewash-exterior.webp</image:loc></image:image>
+    <image:image><image:loc>https://architecturalknack.com/assets/toran-breeze-block-terrace.jpeg</image:loc></image:image>
   </url>
-  <url><loc>https://architecturalknack.com/products/stone-veneer.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://architecturalknack.com/products/cork-laminates.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://architecturalknack.com/products/lime-wash.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://architecturalknack.com/products/hey-concrete.html</loc></url>
+  <url>
+    <loc>https://architecturalknack.com/products/hey-concrete.html</loc>
+    <image:image><image:loc>https://architecturalknack.com/assets/toran-breeze-block-terrace.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://architecturalknack.com/assets/illuminated-linear-wall-800.webp</image:loc></image:image>
+    <image:image><image:loc>https://architecturalknack.com/assets/furrow-bedroom-panel-800.webp</image:loc></image:image>
+    <image:image><image:loc>https://architecturalknack.com/assets/toran-balcony-panel-800.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://architecturalknack.com/products/stone-veneer.html</loc>
+    <image:image><image:loc>https://architecturalknack.com/assets/stone-veneer-portico.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://architecturalknack.com/assets/stone-veneer-entry-courtyard.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://architecturalknack.com/assets/stone-veneer-living-room.jpeg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://architecturalknack.com/products/cork-laminates.html</loc>
+    <image:image><image:loc>https://architecturalknack.com/assets/cork-laminate-home-office.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://architecturalknack.com/assets/cork-laminate-living-ceiling.jpeg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://architecturalknack.com/products/lime-wash.html</loc>
+    <image:image><image:loc>https://architecturalknack.com/assets/contexture-limewash-lounge.webp</image:loc></image:image>
+    <image:image><image:loc>https://architecturalknack.com/assets/contexture-limewash-exterior.webp</image:loc></image:image>
+  </url>
 </urlset>
