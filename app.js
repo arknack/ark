@@ -250,6 +250,66 @@ const SPACES_DATA = {
       { id: 'lime-wash', name: 'Contexture Lime Wash', category: 'Adjacent Wall Tone', image: 'assets/contexture-limewash-lounge.webp' }
     ]
   },
+  bedroom: {
+    image: 'assets/space-furrow-bedroom.jpg',
+    plainImage: 'assets/space-furrow-bedroom-plain.jpg?v=20261207d',
+    alt: 'Master bedroom headboard wall clad in Hey Concrete Furrow vertical ribbed panels',
+    badge: 'Catalogue ARK-01 · Hey Concrete Walls',
+    caption: 'Furrow Ribbed Concrete Headboard Wall',
+    heading: 'Quiet mineral shadow behind a headboard.',
+    desc: 'Linear concrete ribs transform a flat white bedroom wall into a calm architectural backdrop with natural acoustic mass and soft shadow depth.',
+    linkHref: 'products/hey-concrete.html#furrow',
+    linkLabel: 'Explore Hey Concrete Furrow',
+    recipe: [
+      { id: 'recipe-furrow', name: 'Furrow · Hey Concrete', category: 'ARK-01 Concrete Panels', image: 'assets/space-furrow-bedroom.jpg' },
+      { id: 'recipe-lime-sidewall', name: 'Contexture Mineral Coat', category: 'Side Wall Pairing', image: 'assets/contexture-limewash-lounge.webp' }
+    ]
+  },
+  foyer: {
+    image: 'assets/space-paired-foyer.jpg',
+    plainImage: 'assets/space-paired-foyer-plain.jpg?v=20261207d',
+    alt: 'Sunlit arrival foyer console backed by ARK Paired Series fluted walnut and arch panels',
+    badge: 'Catalogue ARK-08 · Handcrafted Paired Series',
+    caption: 'Paired Series · Fluted Timber & Arch Bays',
+    heading: 'Pre-composed arches without PVC or plastic.',
+    desc: 'From ARK’s Handcrafted Paired Series catalogue—fluted walnut ribs frame soft matte arch bays to turn an empty foyer wall into an instant focal piece.',
+    linkHref: 'https://drive.google.com/drive/folders/14iPbym3v17-r-7nULW05bXZMMPUM4GUT',
+    linkLabel: 'Open Premium & Paired catalogue',
+    recipe: [
+      { id: 'recipe-paired-arch', name: 'ARK Paired Series Panels', category: 'ARK-08 Premium Panels', image: 'assets/space-paired-foyer.jpg' },
+      { id: 'recipe-handcrafted-louvers', name: 'Handcrafted Fluted Louvers', category: 'Timber Rib Frame', image: 'assets/space-paired-foyer.jpg' }
+    ]
+  },
+  prayer: {
+    image: 'assets/space-cork-prayer.jpg',
+    plainImage: 'assets/space-cork-prayer-plain.jpg?v=20261207d',
+    alt: 'Traditional teak prayer space illuminated against a patterned cork laminate wall',
+    badge: 'Catalogue ARK-11 · Natural Cork Sheets',
+    caption: 'Patterned Cork Pooja & Prayer Niche',
+    heading: 'Warmth, craft, and glowing organic grain.',
+    desc: 'Natural patterned cork sheets replace a bare white niche wall with intricate artisanal motif and warm cove-lit depth behind carved timber shrines.',
+    linkHref: 'products/cork-laminates.html',
+    linkLabel: 'Explore Cork Laminates',
+    recipe: [
+      { id: 'recipe-cork-sheet', name: 'Patterned Cork Laminate', category: 'ARK-11 Cork Sheets', image: 'assets/space-cork-prayer.jpg' },
+      { id: 'recipe-cove-profile', name: 'Concealed Perimeter Cove Profile', category: 'ARK-24 Profiles', image: 'assets/space-cork-prayer.jpg' }
+    ]
+  },
+  courtyard: {
+    image: 'assets/space-stone-courtyard.jpg',
+    plainImage: 'assets/space-stone-courtyard-plain.jpg?v=20261207d',
+    alt: 'Kerala residence entry courtyard with twin columns clad in natural split stone veneer',
+    badge: 'Catalogue ARK-17 · Flexible Stone Veneer',
+    caption: 'Natural Split Stone Courtyard Pillars',
+    heading: 'Real quarried stone over standard masonry.',
+    desc: 'Flexible natural stone veneer sheets wrap plain plastered portico columns in authentic split-stone veining—monsoon-ready without heavy stone blocks.',
+    linkHref: 'products/stone-veneer.html',
+    linkLabel: 'Explore Stone Veneer',
+    recipe: [
+      { id: 'recipe-stone-veneer', name: 'Flexible Natural Stone Veneer', category: 'ARK-17 Stone Veneer', image: 'assets/space-stone-courtyard.jpg' },
+      { id: 'recipe-exterior-sealer', name: 'Matte Monsoon Stone Sealer', category: 'Exterior Protection', image: 'assets/stone-veneer-portico.jpeg' }
+    ]
+  },
   facade: {
     image: 'assets/space-hpl-facade.jpg',
     plainImage: 'assets/space-hpl-facade-plain.jpg?v=20261206g',
@@ -361,8 +421,16 @@ if (spaceTabs.length) {
     if (spaceHeading) spaceHeading.textContent = data.heading;
     if (spaceDesc) spaceDesc.textContent = data.desc;
     if (spaceLink) {
+      const external = data.linkHref.startsWith('http');
       spaceLink.href = data.linkHref;
-      spaceLink.innerHTML = `${data.linkLabel} <b>→</b>`;
+      if (external) {
+        spaceLink.setAttribute('target', '_blank');
+        spaceLink.setAttribute('rel', 'noopener noreferrer');
+      } else {
+        spaceLink.removeAttribute('target');
+        spaceLink.removeAttribute('rel');
+      }
+      spaceLink.innerHTML = `${data.linkLabel} <b>${external ? '↗' : '→'}</b>`;
     }
     if (spaceRecipe) {
       spaceRecipe.innerHTML = data.recipe.map((item) => `

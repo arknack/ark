@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://architecturalknack.com/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <image:image><image:loc>https://architecturalknack.com/assets/og-toran-home.jpg</image:loc></image:image>
     <image:image><image:loc>https://architecturalknack.com/assets/avenue-day.jpg</image:loc></image:image>
     <image:image><image:loc>https://architecturalknack.com/assets/avenue-sunset.jpg</image:loc></image:image>
@@ -28,6 +28,10 @@
     <image:image><image:loc>https://architecturalknack.com/assets/space-alabaster.jpg</image:loc></image:image>
     <image:image><image:loc>https://architecturalknack.com/assets/space-ss-inlay.jpg</image:loc></image:image>
     <image:image><image:loc>https://architecturalknack.com/assets/space-terrace-louvers.jpg</image:loc></image:image>
+    <image:image><image:loc>https://architecturalknack.com/assets/space-furrow-bedroom.jpg</image:loc></image:image>
+    <image:image><image:loc>https://architecturalknack.com/assets/space-paired-foyer.jpg</image:loc></image:image>
+    <image:image><image:loc>https://architecturalknack.com/assets/space-cork-prayer.jpg</image:loc></image:image>
+    <image:image><image:loc>https://architecturalknack.com/assets/space-stone-courtyard.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://architecturalknack.com/products/hey-concrete.html</loc>
