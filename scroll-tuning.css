@@ -1,5 +1,5 @@
-/* Bounded Three-Residence Avenue Panorama (Toran -> Code 2.0 -> Petal, non-repeating) */
-.panoramic-hero { min-height: 310svh; height: 310svh; background: #171714; }
+/* Bounded Two-Residence Avenue Panorama (Toran -> Code 2.0, non-repeating) */
+.panoramic-hero { min-height: 260svh; height: 260svh; background: #171714; }
 .panoramic-hero .hero-image {
   --panorama-x: 0px;
   --panorama-y: 0px;
@@ -35,25 +35,25 @@
 }
 .panorama-day {
   z-index: 0;
-  background-image: url('assets/avenue-day.jpg?v=20261207b');
+  background-image: url('assets/avenue-day.jpg?v=20261207c');
 }
 .panorama-sunset {
   z-index: 0;
-  background-image: url('assets/avenue-sunset.jpg?v=20261207b');
+  background-image: url('assets/avenue-sunset.jpg?v=20261207c');
   opacity: var(--sunset-alpha);
 }
 .panorama-night {
   z-index: 0;
-  background-image: url('assets/avenue-night.jpg?v=20261207b');
+  background-image: url('assets/avenue-night.jpg?v=20261207c');
   opacity: var(--night-alpha);
 }
 
 .panoramic-hero .image-note { z-index: 3; }
 @media (max-width: 760px) {
-  .panoramic-hero { height: 260svh; min-height: 1700px; }
-  .panorama-day { background-image: url('assets/avenue-day-1600.jpg?v=20261207b'); }
-  .panorama-sunset { background-image: url('assets/avenue-sunset-1600.jpg?v=20261207b'); }
-  .panorama-night { background-image: url('assets/avenue-night-1600.jpg?v=20261207b'); }
+  .panoramic-hero { height: 220svh; min-height: 1500px; }
+  .panorama-day { background-image: url('assets/avenue-day-1600.jpg?v=20261207c'); }
+  .panorama-sunset { background-image: url('assets/avenue-sunset-1600.jpg?v=20261207c'); }
+  .panorama-night { background-image: url('assets/avenue-night-1600.jpg?v=20261207c'); }
 }
 @media (prefers-reduced-motion: reduce) {
   .panoramic-hero { height: 100svh; min-height: 680px; }
