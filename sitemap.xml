@@ -2,7 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://architecturalknack.com/</loc>
-    <image:image><image:loc>https://architecturalknack.com/assets/facade-360-equirectangular-1774.webp</image:loc></image:image>
+    <lastmod>2026-12-06</lastmod>
+    <image:image><image:loc>https://architecturalknack.com/assets/og-toran-home.jpg</image:loc></image:image>
+    <image:image><image:loc>https://architecturalknack.com/assets/avenue-day.jpg</image:loc></image:image>
+    <image:image><image:loc>https://architecturalknack.com/assets/avenue-sunset.jpg</image:loc></image:image>
+    <image:image><image:loc>https://architecturalknack.com/assets/avenue-night.jpg</image:loc></image:image>
     <image:image><image:loc>https://architecturalknack.com/assets/glide-lobby-panel.webp</image:loc></image:image>
     <image:image><image:loc>https://architecturalknack.com/assets/code-exterior-panel-800.webp</image:loc></image:image>
     <image:image><image:loc>https://architecturalknack.com/assets/toran-balcony-panel-800.webp</image:loc></image:image>
@@ -18,27 +22,47 @@
     <image:image><image:loc>https://architecturalknack.com/assets/contexture-limewash-lounge.webp</image:loc></image:image>
     <image:image><image:loc>https://architecturalknack.com/assets/contexture-limewash-exterior.webp</image:loc></image:image>
     <image:image><image:loc>https://architecturalknack.com/assets/toran-breeze-block-terrace.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://architecturalknack.com/assets/space-media-wall.jpg</image:loc></image:image>
+    <image:image><image:loc>https://architecturalknack.com/assets/space-hpl-facade.jpg</image:loc></image:image>
+    <image:image><image:loc>https://architecturalknack.com/assets/space-pu-stone.jpg</image:loc></image:image>
+    <image:image><image:loc>https://architecturalknack.com/assets/space-alabaster.jpg</image:loc></image:image>
+    <image:image><image:loc>https://architecturalknack.com/assets/space-ss-inlay.jpg</image:loc></image:image>
+    <image:image><image:loc>https://architecturalknack.com/assets/space-terrace-louvers.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://architecturalknack.com/products/hey-concrete.html</loc>
+    <lastmod>2026-12-06</lastmod>
     <image:image><image:loc>https://architecturalknack.com/assets/toran-breeze-block-terrace.jpeg</image:loc></image:image>
     <image:image><image:loc>https://architecturalknack.com/assets/illuminated-linear-wall-800.webp</image:loc></image:image>
     <image:image><image:loc>https://architecturalknack.com/assets/furrow-bedroom-panel-800.webp</image:loc></image:image>
-    <image:image><image:loc>https://architecturalknack.com/assets/toran-balcony-panel-800.webp</image:loc></image:image>
+    <image:image><image:loc>https://architecturalknack.com/assets/hc-toran-wall.jpg</image:loc></image:image>
+    <image:image><image:loc>https://architecturalknack.com/assets/hc-drape-living.jpg</image:loc></image:image>
+    <image:image><image:loc>https://architecturalknack.com/assets/hc-legato-living.jpg</image:loc></image:image>
+    <image:image><image:loc>https://architecturalknack.com/assets/hc-nverse-living.jpg</image:loc></image:image>
+    <image:image><image:loc>https://architecturalknack.com/assets/hc-dune-bedroom.jpg</image:loc></image:image>
+    <image:image><image:loc>https://architecturalknack.com/assets/hc-code2-wall.jpg</image:loc></image:image>
+    <image:image><image:loc>https://architecturalknack.com/assets/hc-toran-facade.jpg</image:loc></image:image>
+    <image:image><image:loc>https://architecturalknack.com/assets/hc-halo-terrace.jpg</image:loc></image:image>
+    <image:image><image:loc>https://architecturalknack.com/assets/hc-bb08-courtyard.jpg</image:loc></image:image>
+    <image:image><image:loc>https://architecturalknack.com/assets/hc-bb01-elevation.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://architecturalknack.com/products/stone-veneer.html</loc>
+    <lastmod>2026-12-05</lastmod>
     <image:image><image:loc>https://architecturalknack.com/assets/stone-veneer-portico.jpeg</image:loc></image:image>
     <image:image><image:loc>https://architecturalknack.com/assets/stone-veneer-entry-courtyard.jpeg</image:loc></image:image>
     <image:image><image:loc>https://architecturalknack.com/assets/stone-veneer-living-room.jpeg</image:loc></image:image>
   </url>
   <url>
     <loc>https://architecturalknack.com/products/cork-laminates.html</loc>
+    <lastmod>2026-12-05</lastmod>
     <image:image><image:loc>https://architecturalknack.com/assets/cork-laminate-home-office.jpeg</image:loc></image:image>
     <image:image><image:loc>https://architecturalknack.com/assets/cork-laminate-living-ceiling.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://architecturalknack.com/assets/cork-laminate-prayer-space.jpeg</image:loc></image:image>
   </url>
   <url>
     <loc>https://architecturalknack.com/products/lime-wash.html</loc>
+    <lastmod>2026-12-05</lastmod>
     <image:image><image:loc>https://architecturalknack.com/assets/contexture-limewash-lounge.webp</image:loc></image:image>
     <image:image><image:loc>https://architecturalknack.com/assets/contexture-limewash-exterior.webp</image:loc></image:image>
   </url>
