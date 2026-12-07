@@ -21,7 +21,7 @@ const getHeroPanMetrics = () => {
   const rect = panoramicHero.getBoundingClientRect();
   const scrollDistance = Math.max(1, rect.height - window.innerHeight);
   const scrollTravel = Math.min(1, Math.max(0, -rect.top / scrollDistance));
-  const renderedWidth = heroFrame.clientHeight * 1.06 * (2696 / 768);
+  const renderedWidth = heroFrame.clientHeight * 1.06 * (4016 / 768);
   const maxPan = Math.max(1, renderedWidth - heroFrame.clientWidth);
   const progress = Math.min(1, Math.max(0, scrollTravel + panoramaDrag));
   return { rect, scrollTravel, maxPan, progress };
@@ -35,7 +35,7 @@ const updateHero3D = () => {
   const yOffset = reduceMotion ? 0 : pointerY * -14;
   heroFrame.style.setProperty('--panorama-x', `${xOffset.toFixed(2)}px`);
   heroFrame.style.setProperty('--panorama-y', `${yOffset.toFixed(2)}px`);
-  const nextCladding = progress >= 0.5 ? 'code2' : 'toran';
+  const nextCladding = progress < 0.333 ? 'toran' : (progress < 0.667 ? 'code2' : 'petal');
   if (nextCladding !== activeCladding) {
     activeCladding = nextCladding;
     if (syncCladdingUI) syncCladdingUI(activeCladding);
@@ -398,7 +398,15 @@ const LIGHT_FINISHES = {
     image: 'assets/hc-code2-wall.jpg',
     pos: 'center 32%',
     alt: 'Code 2.0 vertical fluted multi-tone concrete wall with warm point lights',
-    label: 'Code 2.0 · Multi-tone vertical fluted wall'
+    label: 'Code 2.0 · Multi-tone vertical fluted wall (300×900×48 mm)'
+  },
+  petal: {
+    id: 'hey-concrete-petal',
+    name: 'Petal · Hey Concrete',
+    image: 'assets/hc-petal-wall.jpg',
+    pos: 'center 38%',
+    alt: 'Petal sculpted concrete wall with lifted corners and warm concealed backlighting',
+    label: 'Petal · Unfurling relief & backlit corners (300×300×12–48 mm)'
   },
   drape: {
     id: 'hey-concrete-drape',
@@ -576,7 +584,12 @@ if (heroTimebar && heroTimeline && heroFrame) {
 
     if (heroClock) heroClock.textContent = formatClock(v);
     if (heroPhase) {
-      const nightLabel = activeCladding === 'code2' ? 'Night · Code 2.0 slot LEDs on' : 'Night · Toran arch LEDs on';
+      const nightLabels = {
+        toran: 'Night · Toran arch LEDs on',
+        code2: 'Night · Code 2.0 slot LEDs on',
+        petal: 'Night · Petal fold LEDs on'
+      };
+      const nightLabel = nightLabels[activeCladding] || nightLabels.toran;
       if (v <= 52) heroPhase.textContent = 'Daylight · Natural shadows';
       else if (v <= 75) heroPhase.textContent = 'Golden hour · Lights warming';
       else heroPhase.textContent = nightLabel;
@@ -635,6 +648,10 @@ if (heroTimebar && heroTimeline && heroFrame) {
       if (tImg) { tImg.src = 'assets/hc-code2-wall.jpg'; tImg.alt = 'Code 2.0 Hey Concrete surface specimen'; }
       if (tCode) tCode.textContent = 'FAÇADE · RECESSED SLOT';
       if (tTitle) tTitle.textContent = 'Code 2.0 · Hey Concrete';
+    } else if (mode === 'petal') {
+      if (tImg) { tImg.src = 'assets/hc-petal-wall.jpg'; tImg.alt = 'Petal Hey Concrete surface specimen'; }
+      if (tCode) tCode.textContent = 'FAÇADE · UNFURLING RELIEF';
+      if (tTitle) tTitle.textContent = 'Petal · Hey Concrete';
     } else {
       if (tImg) { tImg.src = 'assets/hc-toran-wall.jpg'; tImg.alt = 'Toran Hey Concrete surface specimen'; }
       if (tCode) tCode.textContent = 'FAÇADE · RECESSED ARCH';
@@ -668,9 +685,10 @@ if (heroTimebar && heroTimeline && heroFrame) {
   claddingBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       const targetMode = btn.getAttribute('data-hero-cladding-btn') || 'toran';
+      const targetMap = { toran: 0, code2: 0.5, petal: 1 };
       activeCladding = targetMode;
       syncCladdingUI(targetMode);
-      animatePanoramaTo(targetMode === 'code2' ? 1 : 0);
+      animatePanoramaTo(targetMap[targetMode] ?? 0);
     });
   });
 
