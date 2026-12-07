@@ -602,10 +602,10 @@ if (heroTimebar && heroTimeline && heroFrame) {
   let animFrameId = null;
   let panAnimId = null;
 
-  // Preload day & sunset avenue layers right after initial paint
+  // Preload day & night avenue layers right after initial sunset paint
   window.setTimeout(() => {
     const suffix = window.innerWidth <= 760 ? '-1600' : '';
-    ['day', 'sunset'].forEach((phase) => {
+    ['day', 'night'].forEach((phase) => {
       const img = new Image();
       img.src = `assets/avenue-${phase}${suffix}.jpg`;
     });
